@@ -1,6 +1,5 @@
 package com.example.poketrainer.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -11,33 +10,52 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val LightColorScheme = lightColorScheme(
+    primary = PokeRedLight,
+    onPrimary = OnPokeRedLight,
+    primaryContainer = PokeRedContainerLight,
+    onPrimaryContainer = OnPokeRedContainerLight,
+    secondary = PokeBlueLight,
+    onSecondary = OnPokeBlueLight,
+    secondaryContainer = PokeBlueContainerLight,
+    onSecondaryContainer = OnPokeBlueContainerLight,
+    tertiary = PokeGoldLight,
+    onTertiary = OnPokeGoldLight,
+    tertiaryContainer = PokeGoldContainerLight,
+    onTertiaryContainer = OnPokeGoldContainerLight,
+    background = BackgroundLight,
+    onBackground = OnSurfaceLight,
+    surface = SurfaceLight,
+    onSurface = OnSurfaceLight,
+    surfaceVariant = SurfaceVariantLight,
+    onSurfaceVariant = OnSurfaceVariantLight
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val DarkColorScheme = darkColorScheme(
+    primary = PokeRedDark,
+    onPrimary = OnPokeRedDark,
+    primaryContainer = PokeRedContainerDark,
+    onPrimaryContainer = OnPokeRedContainerDark,
+    secondary = PokeBlueDark,
+    onSecondary = OnPokeBlueDark,
+    secondaryContainer = PokeBlueContainerDark,
+    onSecondaryContainer = OnPokeBlueContainerDark,
+    tertiary = PokeGoldDark,
+    onTertiary = OnPokeGoldDark,
+    tertiaryContainer = PokeGoldContainerDark,
+    onTertiaryContainer = OnPokeGoldContainerDark,
+    background = BackgroundDark,
+    onBackground = OnSurfaceDark,
+    surface = SurfaceDark,
+    onSurface = OnSurfaceDark,
+    surfaceVariant = SurfaceVariantDark,
+    onSurfaceVariant = OnSurfaceVariantDark
 )
 
 @Composable
 fun PokeTrainerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -45,7 +63,6 @@ fun PokeTrainerTheme(
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
