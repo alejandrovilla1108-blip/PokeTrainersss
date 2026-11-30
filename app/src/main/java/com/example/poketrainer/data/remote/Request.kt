@@ -28,3 +28,9 @@ data class UpdatePokemonRequest(
     val type: String? = null,
     val level: Int? = null
 )
+
+data class StorePokemonRequest(
+    val nombre: String,
+    val tipo: String,
+    val nivel: Int = 1,
+)
