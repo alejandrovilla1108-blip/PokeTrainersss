@@ -7,7 +7,7 @@ import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
-
+//Es el api
 interface PokeApiService {
     @POST("register")
     suspend fun register(@Body body: RegisterRequest): AuthResponse
