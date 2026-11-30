@@ -1,5 +1,7 @@
 package com.example.poketrainer.data
 
+import com.example.poketrainer.data.repository.ApiResult
+import com.example.poketrainer.data.repository.safeApiCall
 import java.io.IOException
 import kotlinx.coroutines.runBlocking
 import okhttp3.MediaType.Companion.toMediaType

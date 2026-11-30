@@ -1,16 +1,13 @@
-package com.example.poketrainer.data.remote
+package com.example.poketrainer.data.remote.dto
 
-import com.google.gson.annotations.SerializedName
-
-//Modelos JSON de los datos
-data class TrainerDto (
+data class TrainerDto(
     val id: Int,
     val name: String,
     val email: String,
     val region: String,
-    @SerializedName("pokemon_count") val pokemonCount: Int? = null,
+    val pokemon_count: Int? = null,
     val pokemon: List<PokemonDto>? = null,
-    @SerializedName("created_at") val createdAt: String? = null
+    val created_at: String? = null,
 )
 
 data class PokemonDto (
@@ -18,36 +15,50 @@ data class PokemonDto (
     val name: String,
     val type: String,
     val level: Int,
-    @SerializedName("sprite_url") val spriteUrl: Int,
+    val sprite_url: String? = null,
     val trainer: TrainerDto? = null,
-    @SerializedName("created_at") val createdAt: String? = null
-) {
-    @Suppress("unused")
+    val created_at: String?
+)
+{
     val types: List<String>
         get() = type.split(",").map { it.trim() }.filter { it.isNotEmpty() }
 }
 
 data class AuthResponse(
     val trainer: TrainerDto,
-    @SerializedName("access_token") val accessToken: String,
-    @SerializedName("token_type") val tokenType: String
+    val access_token: String,
+    val token_type: String,
 )
 
-data class DataResponse<T>(val data: T)
+data class DataResponse<T>(
+    val data: T,
+)
 
-data class PageResponse<T>(val data: List<T>, val meta: PageMeta)
+data class PageLinks(
+    val first: String? = null,
+    val last: String? = null,
+    val prev: String? = null,
+    val next: String? = null,
+)
 
 data class PageMeta(
-    @SerializedName("current_page") val currentPage: Int,
-    @SerializedName("last_page") val lastPage: Int,
-    val total: Int
+    val current_page: Int,
+    val last_page: Int,
+    val per_page: Int? = null,
+    val total: Int,
 )
 
-data class MessageResponse(val message: String)
-@Suppress("unused")
+data class PageResponse<T>(
+    val data: List<T>,
+    val links: PageLinks? = null,
+    val meta: PageMeta,
+)
+
+data class MessageResponse(
+    val message: String,
+)
 
 data class ApiErrorResponse(
     val message: String,
-    val errors: Map<String,
-    List<String>>? = null
+    val errors: Map<String, List<String>>? = null,
 )

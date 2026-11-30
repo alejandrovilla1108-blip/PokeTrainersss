@@ -1,5 +1,16 @@
 package com.example.poketrainer.data.remote
 
+import com.example.poketrainer.data.remote.dto.AuthResponse
+import com.example.poketrainer.data.remote.dto.DataResponse
+import com.example.poketrainer.data.remote.dto.LoginRequest
+import com.example.poketrainer.data.remote.dto.MessageResponse
+import com.example.poketrainer.data.remote.dto.PageResponse
+import com.example.poketrainer.data.remote.dto.PokemonDto
+import com.example.poketrainer.data.remote.dto.RegisterRequest
+import com.example.poketrainer.data.remote.dto.StorePokemonRequest
+import com.example.poketrainer.data.remote.dto.TrainerDto
+import com.example.poketrainer.data.remote.dto.UpdatePokemonRequest
+import com.example.poketrainer.data.remote.dto.UpdateTrainerRequest
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET

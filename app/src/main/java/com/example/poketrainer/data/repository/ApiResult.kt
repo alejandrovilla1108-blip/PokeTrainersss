@@ -1,6 +1,6 @@
-package com.example.poketrainer.data
+package com.example.poketrainer.data.repository
 
-import com.example.poketrainer.data.remote.ApiErrorResponse
+import com.example.poketrainer.data.remote.dto.ApiErrorResponse
 import com.google.gson.Gson
 import java.io.IOException
 import kotlin.jvm.java
@@ -29,6 +29,6 @@ suspend fun <T> safeApiCall(call: suspend () -> T): ApiResult<T> = try {
         else -> "Error del servidor (" + e.code() + ")"
     }
     ApiResult.Error(e.code(), message, parsed?.errors.orEmpty())
-} catch (e: IOException) {
+} catch (_: IOException) {
     ApiResult.Error(null, "Sin conexión con el servidor. Revisa tu red o la URL.")
 }
