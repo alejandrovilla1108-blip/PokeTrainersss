@@ -1,6 +1,8 @@
 package com.example.poketrainer.data.repository
 
+import com.example.poketrainer.data.ApiResult
 import com.example.poketrainer.data.remote.PokeApiService
+import com.example.poketrainer.data.safeApiCall
 import com.example.poketrainer.data.remote.dto.MessageResponse
 import com.example.poketrainer.data.remote.dto.PageResponse
 import com.example.poketrainer.data.remote.dto.PokemonDto
