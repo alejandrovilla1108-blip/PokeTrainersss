@@ -1,4 +1,4 @@
-package com.example.poketrainer.ui.pokemon
+package com.example.poketrainer.ui.screens.trainers
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,14 +8,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -23,56 +19,36 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.poketrainer.data.remote.dto.PokemonDto
+import com.example.poketrainer.data.remote.dto.TrainerDto
 import com.example.poketrainer.ui.components.EmptyState
 import com.example.poketrainer.ui.components.ErrorBanner
 import com.example.poketrainer.ui.components.LoadingView
-import com.example.poketrainer.ui.components.PokemonCard
+import com.example.poketrainer.ui.components.TrainerCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MyTeamScreen(
-    pokemonList: List<PokemonDto> = emptyList(),
+fun TrainersScreen(
+    trainers: List<TrainerDto> = emptyList(),
     isLoading: Boolean = false,
     errorMessage: String? = null,
     onRefresh: () -> Unit = {},
-    onPokemonClick: (Int) -> Unit,
-    onAddPokemonClick: () -> Unit,
-    onNavigateToTrainers: () -> Unit,
-    onLogoutClick: () -> Unit,
+    onBackClick: () -> Unit,
+    onTrainerClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Mi Equipo") },
-                actions = {
-                    IconButton(onClick = onNavigateToTrainers) {
+                title = { Text("Entrenadores") },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.Default.Person,
-                            contentDescription = "Entrenadores"
-                        )
-                    }
-
-                    IconButton(onClick = onLogoutClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
-                            contentDescription = "Cerrar sesión"
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Regresar"
                         )
                     }
                 }
             )
-        },
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = onAddPokemonClick,
-                shape = MaterialTheme.shapes.large
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Capturar Pokémon"
-                )
-            }
         },
         modifier = modifier
     ) { innerPadding ->
@@ -82,11 +58,11 @@ fun MyTeamScreen(
                 .padding(innerPadding)
         ) {
             when {
-                isLoading && pokemonList.isEmpty() -> {
+                isLoading && trainers.isEmpty() -> {
                     LoadingView(modifier = Modifier.fillMaxSize())
                 }
 
-                errorMessage != null && pokemonList.isEmpty() -> {
+                errorMessage != null && trainers.isEmpty() -> {
                     ErrorBanner(
                         message = errorMessage,
                         onRetry = onRefresh,
@@ -96,12 +72,12 @@ fun MyTeamScreen(
                     )
                 }
 
-                pokemonList.isEmpty() -> {
+                trainers.isEmpty() -> {
                     EmptyState(
-                        title = "Tu equipo está vacío",
-                        subtitle = "Captura tu primer Pokémon para empezar tu aventura",
-                        actionLabel = "Capturar Pokémon",
-                        onAction = onAddPokemonClick,
+                        title = "Sin entrenadores",
+                        subtitle = "Aún no hay entrenadores registrados en la liga",
+                        actionLabel = "Actualizar",
+                        onAction = onRefresh,
                         modifier = Modifier.align(Alignment.Center)
                     )
                 }
@@ -122,12 +98,12 @@ fun MyTeamScreen(
                         }
 
                         items(
-                            items = pokemonList,
+                            items = trainers,
                             key = { it.id }
-                        ) { pokemon ->
-                            PokemonCard(
-                                pokemon = pokemon,
-                                onClick = { onPokemonClick(pokemon.id) }
+                        ) { trainer ->
+                            TrainerCard(
+                                trainer = trainer,
+                                onClick = { onTrainerClick(trainer.id) }
                             )
                         }
                     }
