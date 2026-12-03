@@ -2,10 +2,10 @@ package com.example.poketrainer.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.example.poketrainer.di.AppContainer
 import ui.auth.LoginScreen
 import ui.auth.RegisterScreen
 import com.example.poketrainer.ui.pokemon.MyTeamScreen
@@ -15,7 +15,7 @@ import com.example.poketrainer.ui.trainers.TrainerDetailScreen
 import com.example.poketrainer.ui.trainers.TrainersScreen
 
 @Composable
-fun AppNavigation(startDestination: NavKey = LoginRoute, modifier: Modifier = Modifier) {
+fun AppNavigation(startDestination: AppContainer = LoginRoute, modifier: Modifier = Modifier) {
     val backStack = rememberNavBackStack(startDestination)
 
     NavDisplay(
