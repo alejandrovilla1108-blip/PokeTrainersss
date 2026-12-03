@@ -6,17 +6,20 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.example.poketrainer.di.AppContainer
-import ui.auth.LoginScreen
-import ui.auth.RegisterScreen
 import com.example.poketrainer.ui.pokemon.MyTeamScreen
 import com.example.poketrainer.ui.pokemon.PokemonDetailScreen
 import com.example.poketrainer.ui.pokemon.PokemonFormScreen
 import com.example.poketrainer.ui.trainers.TrainerDetailScreen
 import com.example.poketrainer.ui.trainers.TrainersScreen
+import ui.auth.LoginScreen
+import ui.auth.RegisterScreen
 
 @Composable
-fun AppNavigation(startDestination: AppContainer = LoginRoute, modifier: Modifier = Modifier) {
-    val backStack = rememberNavBackStack(startDestination)
+fun AppNavigation(
+    container: AppContainer,
+    modifier: Modifier = Modifier
+) {
+    val backStack = rememberNavBackStack(LoginRoute)
 
     NavDisplay(
         backStack = backStack,
@@ -29,51 +32,88 @@ fun AppNavigation(startDestination: AppContainer = LoginRoute, modifier: Modifie
                         backStack.clear()
                         backStack.add(MyTeamRoute)
                     },
-                    onNavigateToRegister = { backStack.add(RegisterRoute) }
+                    onNavigateToRegister = {
+                        backStack.add(RegisterRoute)
+                    }
                 )
             }
+
             entry<RegisterRoute> {
                 RegisterScreen(
                     onRegisterClick = { _, _, _, _ ->
                         backStack.clear()
                         backStack.add(MyTeamRoute)
                     },
-                    onNavegationBack = { backStack.removeLastOrNull() }
+                    onNavegationBack = {
+                        backStack.removeLastOrNull()
+                    }
                 )
             }
+
             entry<MyTeamRoute> {
                 MyTeamScreen(
-                    onPokemonClick = { id -> backStack.add(PokemonDetailRoute(id)) },
-                    onAddPokemonClick = { backStack.add(PokemonFormRoute()) },
-                    onNavigateToTrainers = { backStack.add(TrainersRoute) },
+                    onPokemonClick = { id ->
+                        backStack.add(PokemonDetailRoute(id))
+                    },
+                    onAddPokemonClick = {
+                        backStack.add(PokemonFormRoute())
+                    },
+                    onNavigateToTrainers = {
+                        backStack.add(TrainersRoute)
+                    },
                     onLogoutClick = {
                         backStack.clear()
                         backStack.add(LoginRoute)
                     }
                 )
             }
-            entry<PokemonDetailRoute> { route ->
+
+            entry<PokemonDetailRoute> {
                 PokemonDetailScreen(
-                    onBackClick = { backStack.removeLastOrNull() },
-                    onEditClick = { id -> backStack.add(PokemonFormRoute(pokemonId = id)) },
-                    onConfirmDelete = { backStack.removeLastOrNull() }
+                    onBackClick = {
+                        backStack.removeLastOrNull()
+                    },
+                    onEditClick = { id ->
+                        backStack.add(PokemonFormRoute(pokemonId = id))
+                    },
+                    onConfirmDelete = {
+                        backStack.removeLastOrNull()
+                    }
                 )
             }
+
             entry<PokemonFormRoute> { route ->
                 PokemonFormScreen(
                     isEditMode = route.pokemonId != null,
-                    onBackClick = { backStack.removeLastOrNull() },
-                    onSaveClick = { _, _, _, _ -> backStack.removeLastOrNull() }
+                    onBackClick = {
+                        backStack.removeLastOrNull()
+                    },
+                    onSaveClick = { _, _, _, _ ->
+                        backStack.removeLastOrNull()
+                    }
                 )
             }
+
             entry<TrainersRoute> {
                 TrainersScreen(
-                    onBackClick = { backStack.removeLastOrNull() },
-                    onTrainerClick = { id -> backStack.add(TrainerDetailRoute(id)) }
+                    onBackClick = {
+                        backStack.removeLastOrNull()
+                    },
+                    onTrainerClick = { id ->
+                        backStack.add(TrainerDetailRoute(id))
+                    }
                 )
             }
+
             entry<TrainerDetailRoute> {
-                TrainerDetailScreen(onBackClick = { backStack.removeLastOrNull() })
+                TrainerDetailScreen(
+                    onBackClick = {
+                        backStack.removeLastOrNull()
+                    },
+                    onPokemonClick = { id ->
+                        backStack.add(PokemonDetailRoute(id))
+                    }
+                )
             }
         }
     )
