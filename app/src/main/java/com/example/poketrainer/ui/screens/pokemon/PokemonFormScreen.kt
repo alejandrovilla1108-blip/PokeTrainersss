@@ -1,4 +1,4 @@
-package com.example.poketrainer.ui.pokemon
+package com.example.poketrainer.ui.screens.pokemon
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

@@ -1,4 +1,4 @@
-package com.example.poketrainer.ui.trainers
+package com.example.poketrainer.ui.screens.trainers
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

@@ -6,13 +6,13 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.example.poketrainer.di.AppContainer
-import com.example.poketrainer.ui.pokemon.MyTeamScreen
-import com.example.poketrainer.ui.pokemon.PokemonDetailScreen
-import com.example.poketrainer.ui.pokemon.PokemonFormScreen
-import com.example.poketrainer.ui.trainers.TrainerDetailScreen
-import com.example.poketrainer.ui.trainers.TrainersScreen
-import ui.auth.LoginScreen
-import ui.auth.RegisterScreen
+import com.example.poketrainer.ui.screens.pokemon.MyTeamScreen
+import com.example.poketrainer.ui.screens.pokemon.PokemonDetailScreen
+import com.example.poketrainer.ui.screens.pokemon.PokemonFormScreen
+import com.example.poketrainer.ui.screens.trainers.TrainerDetailScreen
+import com.example.poketrainer.ui.screens.trainers.TrainersScreen
+import com.example.poketrainer.ui.screens.auth.LoginScreen
+import com.example.poketrainer.ui.screens.auth.RegisterScreen
 
 @Composable
 fun AppNavigation(
