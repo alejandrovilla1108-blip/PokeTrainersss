@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.poketrainer.ui.navigation.AppNavigation
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
+import ui.auth.LoginScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,11 +21,13 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Preview (showBackground = true)
+@Preview(showBackground = true)
 @Composable
 fun ver() {
-    AppNavigation(
-        modifier = Modifier
-            .fillMaxSize()
-    )
+    PokeTrainerTheme {
+        LoginScreen(
+            onLoginClick = { _, _ -> },
+            onNavigateToRegister = {}
+        )
+    }
 }

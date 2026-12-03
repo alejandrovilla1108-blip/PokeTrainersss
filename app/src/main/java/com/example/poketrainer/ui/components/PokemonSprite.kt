@@ -32,11 +32,8 @@ fun PokemonSprite(
             .background(MaterialTheme.colorScheme.surfaceVariant)
     ) {
         if (spriteUrl.isNullOrBlank()) {
-            Text(
-                text = nombre.trim().take(1).uppercase().ifEmpty { "?" },
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            PokeballPlaceholder(
+                modifier = Modifier.fillMaxSize()
             )
         } else {
             AsyncImage(

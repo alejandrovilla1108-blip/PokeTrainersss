@@ -2,7 +2,6 @@ package com.example.poketrainer.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,13 +18,14 @@ fun TypeChip(
     modifier: Modifier = Modifier
 ) {
     val bgColor = pokemonTypeColor(tipo)
+
     Text(
         text = tipo.trim().replaceFirstChar { it.uppercase() },
         style = MaterialTheme.typography.labelMedium,
         fontWeight = FontWeight.Bold,
         color = Color.White,
         modifier = modifier
-            .clip(RoundedCornerShape(50))
+            .clip(MaterialTheme.shapes.small)
             .background(bgColor)
             .padding(horizontal = 10.dp, vertical = 4.dp)
     )

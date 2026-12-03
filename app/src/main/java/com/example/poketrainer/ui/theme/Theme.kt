@@ -70,6 +70,7 @@ fun PokeTrainerTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = PokeShapes,
         content = content
     )
 }
