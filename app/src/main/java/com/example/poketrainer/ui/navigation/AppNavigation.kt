@@ -1,10 +1,6 @@
 package com.example.poketrainer.ui.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -12,12 +8,14 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import ui.auth.LoginScreen
 import ui.auth.RegisterScreen
+import com.example.poketrainer.ui.pokemon.MyTeamScreen
+import com.example.poketrainer.ui.pokemon.PokemonDetailScreen
+import com.example.poketrainer.ui.pokemon.PokemonFormScreen
+import com.example.poketrainer.ui.trainers.TrainerDetailScreen
+import com.example.poketrainer.ui.trainers.TrainersScreen
 
 @Composable
-fun AppNavigation(
-    startDestination: NavKey = LoginRoute,
-    modifier: Modifier = Modifier
-) {
+fun AppNavigation(startDestination: NavKey = LoginRoute, modifier: Modifier = Modifier) {
     val backStack = rememberNavBackStack(startDestination)
 
     NavDisplay(
@@ -27,52 +25,56 @@ fun AppNavigation(
         entryProvider = entryProvider {
             entry<LoginRoute> {
                 LoginScreen(
-                    onLoginClick = {_, _ ->
+                    onLoginClick = { _, _ ->
                         backStack.clear()
                         backStack.add(MyTeamRoute)
                     },
-                    onNavigateToRegister = {
-                        backStack.add(RegisterRoute)
-                    }
+                    onNavigateToRegister = { backStack.add(RegisterRoute) }
                 )
             }
             entry<RegisterRoute> {
                 RegisterScreen(
-                    onRegisterClick = {_, _, _, _ ->
+                    onRegisterClick = { _, _, _, _ ->
                         backStack.clear()
                         backStack.add(MyTeamRoute)
                     },
-                    onNavegationBack = {
-                        backStack.removeLastOrNull()
-                    }
+                    onNavegationBack = { backStack.removeLastOrNull() }
                 )
             }
             entry<MyTeamRoute> {
-                PlaceholderScreen("Mi Equipo")
+                MyTeamScreen(
+                    onPokemonClick = { id -> backStack.add(PokemonDetailRoute(id)) },
+                    onAddPokemonClick = { backStack.add(PokemonFormRoute()) },
+                    onNavigateToTrainers = { backStack.add(TrainersRoute) },
+                    onLogoutClick = {
+                        backStack.clear()
+                        backStack.add(LoginRoute)
+                    }
+                )
             }
             entry<PokemonDetailRoute> { route ->
-                PlaceholderScreen("Detalle Pokémon #${route.pokemonId}")
+                PokemonDetailScreen(
+                    onBackClick = { backStack.removeLastOrNull() },
+                    onEditClick = { id -> backStack.add(PokemonFormRoute(pokemonId = id)) },
+                    onConfirmDelete = { backStack.removeLastOrNull() }
+                )
             }
             entry<PokemonFormRoute> { route ->
-                val title = if (route.pokemonId == null) "Capturar Pokémon" else "Editar Pokémon #${route.pokemonId}"
-                PlaceholderScreen(title)
+                PokemonFormScreen(
+                    isEditMode = route.pokemonId != null,
+                    onBackClick = { backStack.removeLastOrNull() },
+                    onSaveClick = { _, _, _, _ -> backStack.removeLastOrNull() }
+                )
             }
             entry<TrainersRoute> {
-                PlaceholderScreen("Entrenadores")
+                TrainersScreen(
+                    onBackClick = { backStack.removeLastOrNull() },
+                    onTrainerClick = { id -> backStack.add(TrainerDetailRoute(id)) }
+                )
             }
-            entry<TrainerDetailRoute> { route ->
-                PlaceholderScreen("Detalle Entrenador #${route.trainerId}")
+            entry<TrainerDetailRoute> {
+                TrainerDetailScreen(onBackClick = { backStack.removeLastOrNull() })
             }
         }
     )
-}
-
-@Composable
-private fun PlaceholderScreen(title: String) {
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier.fillMaxSize()
-    ) {
-        Text(text = title)
-    }
 }
