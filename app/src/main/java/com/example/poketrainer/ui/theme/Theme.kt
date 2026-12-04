@@ -11,52 +11,75 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val LightColorScheme = lightColorScheme(
-    primary = PokeRedLight,
-    onPrimary = OnPokeRedLight,
-    primaryContainer = PokeRedContainerLight,
-    onPrimaryContainer = OnPokeRedContainerLight,
-    secondary = PokeBlueLight,
-    onSecondary = OnPokeBlueLight,
-    secondaryContainer = PokeBlueContainerLight,
-    onSecondaryContainer = OnPokeBlueContainerLight,
-    tertiary = PokeGoldLight,
-    onTertiary = OnPokeGoldLight,
-    tertiaryContainer = PokeGoldContainerLight,
-    onTertiaryContainer = OnPokeGoldContainerLight,
-    background = BackgroundLight,
+    primary = PrimaryLight,
+    onPrimary = OnPrimaryLight,
+    primaryContainer = PrimaryContainerLight,
+    onPrimaryContainer = OnPrimaryContainerLight,
+    secondary = SecondaryLight,
+    onSecondary = OnSecondaryLight,
+    secondaryContainer = SecondaryContainerLight,
+    onSecondaryContainer = OnSecondaryContainerLight,
+    tertiary = TertiaryLight,
+    onTertiary = OnTertiaryLight,
+    tertiaryContainer = TertiaryContainerLight,
+    onTertiaryContainer = OnTertiaryContainerLight,
+    error = ErrorLight,
+    onError = OnErrorLight,
+    errorContainer = ErrorContainerLight,
+    onErrorContainer = OnErrorContainerLight,
+    background = SurfaceLight,
     onBackground = OnSurfaceLight,
     surface = SurfaceLight,
     onSurface = OnSurfaceLight,
     surfaceVariant = SurfaceVariantLight,
-    onSurfaceVariant = OnSurfaceVariantLight
+    onSurfaceVariant = OnSurfaceVariantLight,
+    surfaceContainerLowest = SurfaceContainerLowestLight,
+    surfaceContainerLow = SurfaceContainerLowLight,
+    surfaceContainer = SurfaceContainerLight,
+    surfaceContainerHigh = SurfaceContainerHighLight,
+    surfaceContainerHighest = SurfaceContainerHighestLight,
+    outline = OutlineLight,
+    outlineVariant = OutlineVariantLight,
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = PokeRedDark,
-    onPrimary = OnPokeRedDark,
-    primaryContainer = PokeRedContainerDark,
-    onPrimaryContainer = OnPokeRedContainerDark,
-    secondary = PokeBlueDark,
-    onSecondary = OnPokeBlueDark,
-    secondaryContainer = PokeBlueContainerDark,
-    onSecondaryContainer = OnPokeBlueContainerDark,
-    tertiary = PokeGoldDark,
-    onTertiary = OnPokeGoldDark,
-    tertiaryContainer = PokeGoldContainerDark,
-    onTertiaryContainer = OnPokeGoldContainerDark,
-    background = BackgroundDark,
+    primary = PrimaryDark,
+    onPrimary = OnPrimaryDark,
+    primaryContainer = PrimaryContainerDark,
+    onPrimaryContainer = OnPrimaryContainerDark,
+    secondary = SecondaryDark,
+    onSecondary = OnSecondaryDark,
+    secondaryContainer = SecondaryContainerDark,
+    onSecondaryContainer = OnSecondaryContainerDark,
+    tertiary = TertiaryDark,
+    onTertiary = OnTertiaryDark,
+    tertiaryContainer = TertiaryContainerDark,
+    onTertiaryContainer = OnTertiaryContainerDark,
+    error = ErrorDark,
+    onError = OnErrorDark,
+    errorContainer = ErrorContainerDark,
+    onErrorContainer = OnErrorContainerDark,
+    background = SurfaceDark,
     onBackground = OnSurfaceDark,
     surface = SurfaceDark,
     onSurface = OnSurfaceDark,
     surfaceVariant = SurfaceVariantDark,
-    onSurfaceVariant = OnSurfaceVariantDark
+    onSurfaceVariant = OnSurfaceVariantDark,
+    surfaceContainerLowest = SurfaceContainerLowestDark,
+    surfaceContainerLow = SurfaceContainerLowDark,
+    surfaceContainer = SurfaceContainerDark,
+    surfaceContainerHigh = SurfaceContainerHighDark,
+    surfaceContainerHighest = SurfaceContainerHighestDark,
+    outline = OutlineDark,
+    outlineVariant = OutlineVariantDark,
 )
 
 @Composable
 fun PokeTrainerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    // false para conservar la identidad roja de la marca
     dynamicColor: Boolean = false,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
@@ -70,6 +93,7 @@ fun PokeTrainerTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
-        content = content
+        shapes = PokeShapes,
+        content = content,
     )
 }

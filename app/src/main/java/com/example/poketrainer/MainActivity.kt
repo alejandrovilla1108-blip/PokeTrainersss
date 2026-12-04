@@ -4,11 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.poketrainer.ui.navigation.AppNavigation
+import com.example.poketrainer.ui.navigation.PokeTrainerNavigation
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
 class MainActivity : ComponentActivity() {
@@ -16,15 +12,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val container = (application as PokeTrainerApp).container
-        setContent { PokeTrainerTheme { AppNavigation(container) } }
+        setContent {
+            PokeTrainerTheme { PokeTrainerNavigation(container) }
+        }
     }
-}
-
-@Preview (showBackground = true)
-@Composable
-fun ver() {
-    AppNavigation(
-        modifier = Modifier
-            .fillMaxSize()
-    )
 }

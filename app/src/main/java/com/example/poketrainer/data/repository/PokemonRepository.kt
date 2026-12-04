@@ -11,15 +11,12 @@ import com.example.poketrainer.data.remote.dto.UpdatePokemonRequest
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import retrofit2.http.Body
 
-@Suppress("unused")
 sealed interface PokemonChange {
     data object Saved : PokemonChange
     data class Released(val id: Int) : PokemonChange
 }
 
-@Suppress("unused")
 class PokemonRepository(private val api: PokeApiService) {
     private val _changes = MutableSharedFlow<PokemonChange>(extraBufferCapacity = 1)
     val changes: SharedFlow<PokemonChange> = _changes.asSharedFlow()

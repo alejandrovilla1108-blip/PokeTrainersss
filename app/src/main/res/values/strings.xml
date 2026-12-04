@@ -1,3 +1,143 @@
 <resources>
     <string name="app_name">PokeTrainer</string>
+    <string name="app_name_display">PokéTrainer</string>
+
+    <!-- Generales -->
+    <string name="pt_retry">Reintentar</string>
+    <string name="pt_back">Volver</string>
+    <string name="pt_cancel">Cancelar</string>
+    <string name="pt_refresh">Actualizar</string>
+    <string name="pt_you">Tú</string>
+    <string name="pt_more_count">+%1$d</string>
+    <string name="pt_region">Región</string>
+    <string name="pt_show_password">Mostrar contraseña</string>
+    <string name="pt_hide_password">Ocultar contraseña</string>
+    <string name="pt_type_to_confirm">Escribe %1$s para confirmar</string>
+
+    <!-- Navegación -->
+    <string name="nav_team">Mi equipo</string>
+    <string name="nav_trainers">Entrenadores</string>
+    <string name="nav_profile">Perfil</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Atrápalos a todos, entrenador</string>
+    <string name="splash_checking">Revisando tu sesión…</string>
+
+    <!-- Login / Registro -->
+    <string name="login_title">¡Bienvenido, entrenador!</string>
+    <string name="login_subtitle">Inicia sesión para ver tu equipo</string>
+    <string name="pt_login">Iniciar sesión</string>
+    <string name="pt_email">Correo electrónico</string>
+    <string name="pt_password">Contraseña</string>
+    <string name="pt_login_register_prompt">¿No tienes cuenta? Regístrate</string>
+    <string name="pt_register_title">Crear cuenta</string>
+    <string name="pt_register_subtitle">Regístrate como nuevo entrenador</string>
+    <string name="pt_trainer_name">Nombre de entrenador</string>
+    <string name="pt_confirm_password">Confirmar contraseña</string>
+    <string name="register_name_help">Máximo 255 caracteres</string>
+    <string name="register_password_mismatch">Las contraseñas no coinciden</string>
+    <string name="register_create_account">Crear cuenta</string>
+
+    <!-- Mi equipo -->
+    <string name="pt_my_team">Mi equipo</string>
+    <plurals name="team_captured_count">
+        <item quantity="one">%1$d Pokémon capturado</item>
+        <item quantity="other">%1$d Pokémon capturados</item>
+    </plurals>
+    <string name="team_capture">Capturar</string>
+    <string name="team_filter_all">Todos</string>
+    <string name="team_empty_title">Aún no has capturado ningún Pokémon</string>
+    <string name="pt_team_empty_subtitle">Captura tu primer Pokémon para empezar tu aventura</string>
+    <string name="team_empty_action">Capturar mi primer Pokémon</string>
+    <string name="team_release_title">¿Liberar a %1$s?</string>
+    <string name="team_release_text">Esta acción no se puede deshacer.</string>
+    <string name="pt_release_action">Liberar</string>
+    <string name="pt_release_pokemon">Liberar Pokémon</string>
+
+    <!-- Capturar / Editar -->
+    <string name="pt_capture_pokemon">Capturar Pokémon</string>
+    <string name="pt_edit_pokemon">Editar Pokémon</string>
+    <string name="pt_save_changes">Guardar cambios</string>
+    <string name="pt_pokemon_name">Nombre del Pokémon</string>
+    <string name="pt_pokemon_name_hint">Ej. Charizard</string>
+    <string name="pt_pokemon_type_input">Tipo (usa , para doble tipo)</string>
+    <string name="pt_pokemon_type_hint">Ej. fire o fire,flying</string>
+    <string name="pt_pokemon_unknown_name">\?</string>
+    <string name="pt_captured">¡Capturaste a %1$s!</string>
+    <string name="pt_type_updated">Tipo actualizado desde PokéAPI</string>
+    <string name="form_close">Cerrar</string>
+    <string name="form_clear">Limpiar</string>
+    <string name="form_new_pokemon">Nuevo Pokémon</string>
+    <string name="form_modified">Modificado</string>
+    <string name="form_pokeapi_info">Si el Pokémon existe, el tipo y la imagen se completan desde PokéAPI.</string>
+    <string name="form_level_change">Nv. %1$d → %2$d</string>
+    <string name="form_minus_one">−1</string>
+    <string name="form_plus_one">+1</string>
+    <string name="form_plus_five">+5</string>
+    <plurals name="form_unsaved_changes">
+        <item quantity="one">%1$d cambio sin guardar</item>
+        <item quantity="other">%1$d cambios sin guardar</item>
+    </plurals>
+    <string name="form_load_error">No se pudo cargar el Pokémon</string>
+    <string name="form_discard_title">¿Descartar cambios?</string>
+    <string name="form_discard_text">Los cambios que no has guardado se perderán.</string>
+    <string name="form_discard_action">Descartar</string>
+
+    <!-- Detalle de Pokémon -->
+    <string name="pt_pokemon_detail_title">Detalle del Pokémon</string>
+    <string name="pt_level_label">Nivel</string>
+    <string name="pt_level_short">Nv. %1$d</string>
+    <string name="detail_level_value">%1$d / 100</string>
+    <string name="detail_trainer">Entrenador</string>
+    <string name="pt_capture_date_label">Capturado</string>
+
+    <!-- Tipos (TypeChip) -->
+    <string name="pt_type_normal">Normal</string>
+    <string name="pt_type_fire">Fuego</string>
+    <string name="pt_type_water">Agua</string>
+    <string name="pt_type_electric">Eléctrico</string>
+    <string name="pt_type_grass">Planta</string>
+    <string name="pt_type_ice">Hielo</string>
+    <string name="pt_type_fighting">Lucha</string>
+    <string name="pt_type_poison">Veneno</string>
+    <string name="pt_type_ground">Tierra</string>
+    <string name="pt_type_flying">Volador</string>
+    <string name="pt_type_psychic">Psíquico</string>
+    <string name="pt_type_bug">Bicho</string>
+    <string name="pt_type_rock">Roca</string>
+    <string name="pt_type_ghost">Fantasma</string>
+    <string name="pt_type_dragon">Dragón</string>
+    <string name="pt_type_dark">Siniestro</string>
+    <string name="pt_type_steel">Acero</string>
+    <string name="pt_type_fairy">Hada</string>
+
+    <!-- Entrenadores -->
+    <string name="pt_trainers">Entrenadores</string>
+    <string name="trainers_search">Buscar por nombre o región</string>
+    <string name="pt_trainers_empty_title">Sin entrenadores</string>
+    <string name="pt_trainers_empty_subtitle">Aún no hay entrenadores registrados en la liga</string>
+    <string name="pt_trainer_region_count">%1$s · %2$d Pokémon</string>
+    <string name="pt_no_pokemon_yet">Aún sin Pokémon</string>
+    <string name="pt_trainer_profile_title">Perfil de Entrenador</string>
+    <string name="pt_trainer_id_value">Entrenador #%1$d</string>
+    <string name="pt_trainer_team_title">Equipo</string>
+    <string name="trainer_stat_pokemon">Pokémon</string>
+    <string name="trainer_since">Entrenador desde</string>
+    <string name="trainer_unknown_date">—</string>
+    <string name="trainer_edit_profile">Editar perfil</string>
+
+    <!-- Perfil -->
+    <string name="profile_title">Mi perfil</string>
+    <string name="profile_email_count">%1$s · %2$d Pokémon</string>
+    <string name="profile_load_error">No se pudo cargar tu perfil</string>
+    <string name="pt_logout">Cerrar sesión</string>
+    <string name="profile_logout_title">¿Cerrar sesión?</string>
+    <string name="profile_logout_text">Tendrás que volver a iniciar sesión para ver tu equipo.</string>
+    <string name="profile_danger_zone">Zona de peligro</string>
+    <string name="profile_danger_text">Eliminar tu cuenta borra también todos tus Pokémon. No se puede deshacer.</string>
+    <string name="profile_delete_account">Eliminar mi cuenta</string>
+    <string name="profile_delete_title">¿Eliminar tu cuenta?</string>
+    <string name="profile_delete_text">Se eliminarán tu cuenta y todos tus Pokémon de forma permanente.</string>
+    <string name="profile_delete_action">Eliminar</string>
+    <string name="profile_delete_keyword">ELIMINAR</string>
 </resources>

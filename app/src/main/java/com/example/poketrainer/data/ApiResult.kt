@@ -2,17 +2,16 @@ package com.example.poketrainer.data
 
 import com.example.poketrainer.data.remote.dto.ApiErrorResponse
 import com.google.gson.Gson
-import java.io.IOException
-import kotlin.jvm.java
 import retrofit2.HttpException
+import java.io.IOException
 
 sealed interface ApiResult<out T> {
     data class Success<T>(val data: T) : ApiResult<T>
     data class Error(
-        val code: Int?,
+        val code: Int?, // null = sin conexión
         val message: String,
         val fieldErrors: Map<String, List<String>> = emptyMap(),
-        ) : ApiResult<Nothing>
+    ) : ApiResult<Nothing>
 }
 
 suspend fun <T> safeApiCall(call: suspend () -> T): ApiResult<T> = try {
@@ -31,4 +30,7 @@ suspend fun <T> safeApiCall(call: suspend () -> T): ApiResult<T> = try {
     ApiResult.Error(e.code(), message, parsed?.errors.orEmpty())
 } catch (_: IOException) {
     ApiResult.Error(null, "Sin conexión con el servidor. Revisa tu red o la URL.")
+} catch (e: Exception) {
+    if (e is kotlinx.coroutines.CancellationException) throw e
+    ApiResult.Error(null, "Respuesta inesperada del servidor")
 }

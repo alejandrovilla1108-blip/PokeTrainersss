@@ -7,6 +7,7 @@ import com.example.poketrainer.data.repository.AuthRepository
 import com.example.poketrainer.data.repository.PokemonRepository
 import com.example.poketrainer.data.repository.TrainerRepository
 
+/** Inyección manual de dependencias: una sola instancia de cada repositorio. */
 class AppContainer(context: Context) {
     val tokenManager = TokenManager(context.applicationContext)
     private val api = NetworkModule.createApi(tokenManager)
@@ -14,3 +15,4 @@ class AppContainer(context: Context) {
     val trainerRepository = TrainerRepository(api, tokenManager)
     val pokemonRepository = PokemonRepository(api)
 }
+
