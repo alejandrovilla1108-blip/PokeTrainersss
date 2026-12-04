@@ -16,12 +16,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.poketrainer.R
 import com.example.poketrainer.data.remote.dto.PokemonDto
 
-// CAMBIO: antes se llamaba PokemonTeamCard y era privada en MyTeamScreen.kt.
-// Ahora cualquier pantalla puede importar PokemonCard y pasarle su acción de clic.
 @Composable
 fun PokemonCard(
     pokemon: PokemonDto,
@@ -29,7 +29,6 @@ fun PokemonCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        // CAMBIO: usa los 12 dp de PokeShapes.medium definidos en Shape.kt.
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -66,7 +65,7 @@ fun PokemonCard(
                     )
 
                     Text(
-                        text = "Nv. ${pokemon.level}",
+                        text = stringResource(R.string.pt_level_short, pokemon.level),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary
                     )

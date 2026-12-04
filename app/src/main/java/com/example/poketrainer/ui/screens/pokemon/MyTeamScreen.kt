@@ -22,7 +22,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.poketrainer.R
 import com.example.poketrainer.data.remote.dto.PokemonDto
 import com.example.poketrainer.ui.components.EmptyState
 import com.example.poketrainer.ui.components.ErrorBanner
@@ -45,19 +47,19 @@ fun MyTeamScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Mi Equipo") },
+                title = { Text(stringResource(R.string.pt_my_team)) },
                 actions = {
                     IconButton(onClick = onNavigateToTrainers) {
                         Icon(
                             imageVector = Icons.Default.Person,
-                            contentDescription = "Entrenadores"
+                            contentDescription = stringResource(R.string.pt_trainers)
                         )
                     }
 
                     IconButton(onClick = onLogoutClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ExitToApp,
-                            contentDescription = "Cerrar sesión"
+                            contentDescription = stringResource(R.string.pt_logout)
                         )
                     }
                 }
@@ -70,7 +72,7 @@ fun MyTeamScreen(
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = "Capturar Pokémon"
+                    contentDescription = stringResource(R.string.pt_capture_pokemon)
                 )
             }
         },
@@ -98,9 +100,9 @@ fun MyTeamScreen(
 
                 pokemonList.isEmpty() -> {
                     EmptyState(
-                        title = "Tu equipo está vacío",
-                        subtitle = "Captura tu primer Pokémon para empezar tu aventura",
-                        actionLabel = "Capturar Pokémon",
+                        title = stringResource(R.string.pt_team_empty_title),
+                        subtitle = stringResource(R.string.pt_team_empty_subtitle),
+                        actionLabel = stringResource(R.string.pt_capture_pokemon),
                         onAction = onAddPokemonClick,
                         modifier = Modifier.align(Alignment.Center)
                     )

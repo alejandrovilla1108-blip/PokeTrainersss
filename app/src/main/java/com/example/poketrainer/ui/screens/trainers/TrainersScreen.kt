@@ -18,7 +18,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.poketrainer.R
 import com.example.poketrainer.data.remote.dto.TrainerDto
 import com.example.poketrainer.ui.components.EmptyState
 import com.example.poketrainer.ui.components.ErrorBanner
@@ -39,12 +41,12 @@ fun TrainersScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Entrenadores") },
+                title = { Text(stringResource(R.string.pt_trainers)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Regresar"
+                            contentDescription = stringResource(R.string.pt_back)
                         )
                     }
                 }
@@ -74,9 +76,9 @@ fun TrainersScreen(
 
                 trainers.isEmpty() -> {
                     EmptyState(
-                        title = "Sin entrenadores",
-                        subtitle = "Aún no hay entrenadores registrados en la liga",
-                        actionLabel = "Actualizar",
+                        title = stringResource(R.string.pt_trainers_empty_title),
+                        subtitle = stringResource(R.string.pt_trainers_empty_subtitle),
+                        actionLabel = stringResource(R.string.pt_refresh),
                         onAction = onRefresh,
                         modifier = Modifier.align(Alignment.Center)
                     )
