@@ -33,8 +33,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.poketrainer.R
 import com.example.poketrainer.data.remote.dto.TrainerDto
 import com.example.poketrainer.ui.components.ErrorBanner
 import com.example.poketrainer.ui.components.LoadingView
@@ -54,12 +56,15 @@ fun TrainerDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(trainer?.name ?: "Perfil de Entrenador") },
+                title = {
+                    Text(trainer?.name ?: stringResource(R.string.pt_trainer_profile_title))
+                },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Regresar"
+                            // CAMBIO: reutiliza «Volver» para el lector de pantalla.
+                            contentDescription = stringResource(R.string.pt_back)
                         )
                     }
                 }
@@ -115,15 +120,16 @@ fun TrainerDetailScreen(
                                     modifier = Modifier
                                         .size(110.dp)
                                         .clip(CircleShape)
-                                        .background(
-                                            MaterialTheme.colorScheme.primaryContainer
-                                        )
+                                        .background(MaterialTheme.colorScheme.primaryContainer)
                                 ) {
+                                    val inicial = trainer.name.trim().take(1).uppercase()
+
                                     Text(
-                                        text = trainer.name.trim()
-                                            .take(1)
-                                            .uppercase()
-                                            .ifEmpty { "E" },
+                                        text = if (inicial.isEmpty()) {
+                                            stringResource(R.string.pt_trainer_initial_fallback)
+                                        } else {
+                                            inicial
+                                        },
                                         style = MaterialTheme.typography.headlineMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -157,8 +163,11 @@ fun TrainerDetailScreen(
                                 ) {
                                     Column(modifier = Modifier.padding(16.dp)) {
                                         TrainerDetailRow(
-                                            label = "ID de Entrenador",
-                                            value = "#${trainer.id}"
+                                            label = stringResource(R.string.pt_trainer_id_label),
+                                            value = stringResource(
+                                                R.string.pt_trainer_id_value,
+                                                trainer.id
+                                            )
                                         )
 
                                         HorizontalDivider(
@@ -166,7 +175,9 @@ fun TrainerDetailScreen(
                                         )
 
                                         TrainerDetailRow(
-                                            label = "Pokémon capturados",
+                                            label = stringResource(
+                                                R.string.pt_trainer_captured_count_label
+                                            ),
                                             value = (trainer.pokemon_count ?: equipo.size)
                                                 .toString()
                                         )
@@ -177,7 +188,9 @@ fun TrainerDetailScreen(
                                             )
 
                                             TrainerDetailRow(
-                                                label = "Miembro desde",
+                                                label = stringResource(
+                                                    R.string.pt_trainer_member_since
+                                                ),
                                                 value = trainer.created_at.take(10)
                                             )
                                         }
@@ -188,7 +201,7 @@ fun TrainerDetailScreen(
 
                         item(span = { GridItemSpan(maxLineSpan) }) {
                             Text(
-                                text = "Equipo Pokémon",
+                                text = stringResource(R.string.pt_trainer_team_title),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold
                             )
@@ -197,7 +210,7 @@ fun TrainerDetailScreen(
                         if (equipo.isEmpty()) {
                             item(span = { GridItemSpan(maxLineSpan) }) {
                                 Text(
-                                    text = "No hay Pokémon para mostrar.",
+                                    text = stringResource(R.string.pt_trainer_team_empty),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

@@ -34,18 +34,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.poketrainer.R
 import com.example.poketrainer.data.remote.dto.PokemonDto
 import com.example.poketrainer.ui.components.ErrorBanner
 import com.example.poketrainer.ui.components.PokemonSprite
 import com.example.poketrainer.ui.components.TypeChip
-
-private val COMMON_TYPES = listOf(
-    "normal", "fire", "water", "electric", "grass", "ice",
-    "fighting", "poison", "ground", "flying", "psychic",
-    "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"
-)
+import com.example.poketrainer.ui.components.pokemonTypeLabels
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,13 +82,18 @@ fun PokemonFormScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(if (isEditMode) "Editar Pokémon" else "Capturar Pokémon")
+                    Text(
+                        text = stringResource(
+                            if (isEditMode) R.string.pt_edit_pokemon
+                            else R.string.pt_capture_pokemon
+                        )
+                    )
                 },
                 navigationIcon = {
                     IconButton(onClick = onBackClick, enabled = !isLoading) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Regresar"
+                            contentDescription = stringResource(R.string.pt_back)
                         )
                     }
                 }
@@ -109,15 +111,20 @@ fun PokemonFormScreen(
         ) {
             PokemonSprite(
                 spriteUrl = spriteUrl.trim().ifBlank { null },
-                nombre = nombre.ifBlank { "?" },
+                nombre = if (nombre.isBlank()) {
+                    stringResource(R.string.pt_pokemon_unknown_name)
+                } else {
+                    nombre
+                },
                 size = 104.dp
             )
+
             Spacer(modifier = Modifier.height(10.dp))
 
             if (previewTypes.isNotEmpty()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    previewTypes.forEach { t ->
-                        TypeChip(tipo = t)
+                    previewTypes.forEach { tipoSeleccionado ->
+                        TypeChip(tipo = tipoSeleccionado)
                     }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -133,31 +140,36 @@ fun PokemonFormScreen(
             OutlinedTextField(
                 value = nombre,
                 onValueChange = { nombre = it },
-                label = { Text("Nombre del Pokémon") },
-                placeholder = { Text("Ej. Charizard") },
+                label = { Text(stringResource(R.string.pt_pokemon_name)) },
+                placeholder = { Text(stringResource(R.string.pt_pokemon_name_hint)) },
                 singleLine = true,
                 enabled = !isLoading,
                 modifier = Modifier.fillMaxWidth()
             )
+
             Spacer(modifier = Modifier.height(12.dp))
 
             OutlinedTextField(
                 value = tipo,
                 onValueChange = { tipo = it },
-                label = { Text("Tipo (usa / para doble tipo)") },
-                placeholder = { Text("Ej. fire o fire/flying") },
+                label = { Text(stringResource(R.string.pt_pokemon_type_input)) },
+                placeholder = { Text(stringResource(R.string.pt_pokemon_type_hint)) },
                 singleLine = true,
                 enabled = !isLoading,
                 modifier = Modifier.fillMaxWidth()
             )
+
             Spacer(modifier = Modifier.height(8.dp))
 
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                items(COMMON_TYPES) { itemType ->
-                    val selected = previewTypes.any { it.equals(itemType, ignoreCase = true) }
+                items(pokemonTypeLabels) { (itemType, labelRes) ->
+                    val selected = previewTypes.any {
+                        it.equals(itemType, ignoreCase = true)
+                    }
+
                     FilterChip(
                         selected = selected,
                         onClick = {
@@ -165,18 +177,18 @@ fun PokemonFormScreen(
                                 selected -> previewTypes
                                     .filterNot { it.equals(itemType, ignoreCase = true) }
                                     .joinToString("/")
+
                                 previewTypes.isEmpty() -> itemType
                                 previewTypes.size == 1 -> "${previewTypes.first()}/$itemType"
                                 else -> itemType
                             }
                         },
                         enabled = !isLoading,
-                        label = {
-                            Text(itemType.replaceFirstChar { it.uppercase() })
-                        }
+                        label = { Text(stringResource(labelRes)) }
                     )
                 }
             }
+
             Spacer(modifier = Modifier.height(12.dp))
 
             OutlinedTextField(
@@ -186,30 +198,32 @@ fun PokemonFormScreen(
                         nivelText = input
                     }
                 },
-                label = { Text("Nivel (1 - 100)") },
+                label = { Text(stringResource(R.string.pt_pokemon_level_input)) },
                 singleLine = true,
                 isError = nivelText.isNotEmpty() && !isNivelValid,
                 supportingText = {
                     if (nivelText.isNotEmpty() && !isNivelValid) {
-                        Text("Ingresa un nivel válido entre 1 y 100")
+                        Text(stringResource(R.string.pt_pokemon_level_error))
                     }
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 enabled = !isLoading,
                 modifier = Modifier.fillMaxWidth()
             )
+
             Spacer(modifier = Modifier.height(8.dp))
 
             OutlinedTextField(
                 value = spriteUrl,
                 onValueChange = { spriteUrl = it },
-                label = { Text("URL del sprite (opcional)") },
-                placeholder = { Text("https://...") },
+                label = { Text(stringResource(R.string.pt_sprite_url_optional)) },
+                placeholder = { Text(stringResource(R.string.pt_sprite_url_hint)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 enabled = !isLoading,
                 modifier = Modifier.fillMaxWidth()
             )
+
             Spacer(modifier = Modifier.height(24.dp))
 
             Button(
@@ -234,7 +248,12 @@ fun PokemonFormScreen(
                         modifier = Modifier.size(20.dp)
                     )
                 } else {
-                    Text(if (isEditMode) "Guardar cambios" else "Capturar Pokémon")
+                    Text(
+                        text = stringResource(
+                            if (isEditMode) R.string.pt_save_changes
+                            else R.string.pt_capture_pokemon
+                        )
+                    )
                 }
             }
         }

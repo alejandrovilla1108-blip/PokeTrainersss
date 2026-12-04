@@ -28,10 +28,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.poketrainer.R
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
 @Composable
@@ -53,16 +55,19 @@ fun LoginScreen(
             .padding(24.dp)
     ) {
         Text(
-            text = "Poketrainer",
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.primary
         )
+
         Spacer(modifier = Modifier.height(8.dp))
+
         Text(
-            text = "Iniciar sesión",
+            text = stringResource(R.string.pt_login),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
         Spacer(modifier = Modifier.height(24.dp))
 
         if (errorMessage != null) {
@@ -79,25 +84,27 @@ fun LoginScreen(
                     modifier = Modifier.padding(12.dp)
                 )
             }
+
             Spacer(modifier = Modifier.height(16.dp))
         }
 
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text(text = "Correo electrónico") },
+            label = { Text(text = stringResource(R.string.pt_email)) },
             leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             enabled = !isLoading,
             modifier = Modifier.fillMaxWidth()
         )
+
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text(text = "Contraseña") },
+            label = { Text(text = stringResource(R.string.pt_password)) },
             leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
@@ -105,6 +112,7 @@ fun LoginScreen(
             enabled = !isLoading,
             modifier = Modifier.fillMaxWidth()
         )
+
         Spacer(modifier = Modifier.height(20.dp))
 
         Button(
@@ -121,16 +129,17 @@ fun LoginScreen(
                     modifier = Modifier.size(24.dp)
                 )
             } else {
-                Text(text = "Iniciar sesión")
+                Text(text = stringResource(R.string.pt_login))
             }
         }
+
         Spacer(modifier = Modifier.height(12.dp))
 
         TextButton(
             onClick = onNavigateToRegister,
             enabled = !isLoading
         ) {
-            Text(text = "¿No tienes cuenta? Regístrate")
+            Text(text = stringResource(R.string.pt_login_register_prompt))
         }
     }
 }

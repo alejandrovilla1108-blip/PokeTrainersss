@@ -41,12 +41,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.poketrainer.R
 import com.example.poketrainer.data.remote.dto.PokemonDto
 import com.example.poketrainer.ui.components.ErrorBanner
 import com.example.poketrainer.ui.components.PokemonSprite
 import com.example.poketrainer.ui.components.TypeChip
+import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,9 +70,9 @@ fun PokemonDetailScreen(
     if (showDeleteDialog && pokemon != null) {
         AlertDialog(
             onDismissRequest = { if (!isDeleting) showDeleteDialog = false },
-            title = { Text("Liberar Pokémon") },
+            title = { Text(stringResource(R.string.pt_release_pokemon)) },
             text = {
-                Text("¿Seguro que quieres liberar a ${pokemon.name}? Esta acción no se puede deshacer.")
+                Text(stringResource(R.string.pt_release_confirm, pokemon.name))
             },
             confirmButton = {
                 TextButton(
@@ -79,7 +83,7 @@ fun PokemonDetailScreen(
                     enabled = !isDeleting
                 ) {
                     Text(
-                        text = "Liberar",
+                        text = stringResource(R.string.pt_release_action),
                         color = MaterialTheme.colorScheme.error
                     )
                 }
@@ -89,7 +93,7 @@ fun PokemonDetailScreen(
                     onClick = { showDeleteDialog = false },
                     enabled = !isDeleting
                 ) {
-                    Text("Cancelar")
+                    Text(stringResource(R.string.pt_cancel))
                 }
             }
         )
@@ -98,12 +102,14 @@ fun PokemonDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(pokemon?.name ?: "Detalle del Pokémon") },
+                title = {
+                    Text(pokemon?.name ?: stringResource(R.string.pt_pokemon_detail_title))
+                },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Regresar"
+                            contentDescription = stringResource(R.string.pt_back)
                         )
                     }
                 },
@@ -115,16 +121,17 @@ fun PokemonDetailScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Edit,
-                                contentDescription = "Editar Pokémon"
+                                contentDescription = stringResource(R.string.pt_edit_pokemon)
                             )
                         }
+
                         IconButton(
                             onClick = { showDeleteDialog = true },
                             enabled = !isDeleting
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Delete,
-                                contentDescription = "Liberar Pokémon",
+                                contentDescription = stringResource(R.string.pt_release_pokemon),
                                 tint = MaterialTheme.colorScheme.error
                             )
                         }
@@ -187,7 +194,7 @@ fun PokemonDetailScreen(
                         Spacer(modifier = Modifier.height(4.dp))
 
                         Text(
-                            text = "Nivel ${pokemon.level}",
+                            text = stringResource(R.string.pt_level, pokemon.level),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -208,18 +215,27 @@ fun PokemonDetailScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
-                                DetailRow(label = "ID", value = "#${pokemon.id}")
-                                HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp))
-                                DetailRow(label = "Nivel", value = "${pokemon.level}")
-                                HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp))
                                 DetailRow(
-                                    label = "Tipo",
+                                    label = stringResource(R.string.pt_id_label),
+                                    value = stringResource(R.string.pt_pokemon_id_value, pokemon.id)
+                                )
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp))
+
+                                DetailRow(
+                                    label = stringResource(R.string.pt_level_label),
+                                    value = pokemon.level.toString()
+                                )
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp))
+
+                                DetailRow(
+                                    label = stringResource(R.string.pt_type_label),
                                     value = pokemon.types.joinToString(" / ")
                                 )
+
                                 if (!pokemon.created_at.isNullOrBlank()) {
                                     HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp))
                                     DetailRow(
-                                        label = "Capturado",
+                                        label = stringResource(R.string.pt_capture_date_label),
                                         value = pokemon.created_at.take(10)
                                     )
                                 }
@@ -240,7 +256,8 @@ fun PokemonDetailScreen(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Editar Pokémon")
+
+                            Text(stringResource(R.string.pt_edit_pokemon))
                         }
                         Spacer(modifier = Modifier.height(12.dp))
 
@@ -267,7 +284,8 @@ fun PokemonDetailScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Liberar Pokémon")
+
+                                Text(stringResource(R.string.pt_release_pokemon))
                             }
                         }
                     }
@@ -297,6 +315,26 @@ private fun DetailRow(
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+@Preview(name = "Detalle de Pikachu", showBackground = true)
+@Composable
+private fun PreviewDetallePokemon() {
+    PokeTrainerTheme {
+        PokemonDetailScreen(
+            pokemon = PokemonDto(
+                id = 25,
+                name = "Pikachu",
+                type = "electric",
+                level = 16,
+                sprite_url = null,
+                created_at = null
+            ),
+            onBackClick = {},
+            onEditClick = {},
+            onConfirmDelete = {}
         )
     }
 }

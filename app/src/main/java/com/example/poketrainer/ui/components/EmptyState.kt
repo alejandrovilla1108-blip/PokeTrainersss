@@ -18,7 +18,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
 @Composable
 fun EmptyState(
@@ -42,25 +44,42 @@ fun EmptyState(
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(48.dp)
         )
+
         Spacer(modifier = Modifier.height(12.dp))
+
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurface
         )
+
         Spacer(modifier = Modifier.height(6.dp))
+
         Text(
             text = subtitle,
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
         if (actionLabel != null && onAction != null) {
             Spacer(modifier = Modifier.height(16.dp))
+
             Button(onClick = onAction) {
                 Text(text = actionLabel)
             }
         }
+    }
+}
+
+@Preview(name = "Equipo vacío", showBackground = true)
+@Composable
+private fun PreviewEmptyState() {
+    PokeTrainerTheme {
+        EmptyState(
+            title = "Equipo vacío",
+            subtitle = "Captura un Pokémon"
+        )
     }
 }

@@ -25,9 +25,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.poketrainer.R
 
 @Composable
 private fun ErrorBanner(message: String) {
@@ -46,9 +48,14 @@ fun RegisterScreen(
     modifier: Modifier = Modifier,
     isLoading: Boolean = false,
     errorMessage: String? = null,
-    onRegisterClick: (name: String, email: String, password: String, passwordConfirmation: String) -> Unit,
+    onRegisterClick: (
+        name: String,
+        email: String,
+        password: String,
+        passwordConfirmation: String
+    ) -> Unit,
     onNavegationBack: () -> Unit
-){
+) {
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -62,69 +69,89 @@ fun RegisterScreen(
             .padding(24.dp)
     ) {
         Text(
-            text = "Crear cuenta",
+            text = stringResource(R.string.pt_register_title),
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.primary
         )
+
         Spacer(modifier = Modifier.height(8.dp))
+
         Text(
-            text = "Registrate como nuevo entrenador",
+            text = stringResource(R.string.pt_register_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
         Spacer(modifier = Modifier.height(16.dp))
+
         if (errorMessage != null) {
             ErrorBanner(message = errorMessage)
         }
+
         OutlinedTextField(
             value = name,
             onValueChange = { name = it },
-            label = { Text("Nombre de entrenador") },
-            leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+            label = { Text(stringResource(R.string.pt_trainer_name)) },
+            leadingIcon = {
+                Icon(Icons.Default.Person, contentDescription = null)
+            },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
-        ) // TextField name
+        )
+
         Spacer(modifier = Modifier.height(8.dp))
+
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Correo electrónico") },
-            leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
+            label = { Text(stringResource(R.string.pt_email)) },
+            leadingIcon = {
+                Icon(Icons.Default.Email, contentDescription = null)
+            },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             enabled = !isLoading,
             modifier = Modifier.fillMaxWidth()
-        )//textField email
+        )
+
         Spacer(modifier = Modifier.height(8.dp))
+
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Contraseña") },
+            label = { Text(stringResource(R.string.pt_password)) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             enabled = !isLoading,
             modifier = Modifier.fillMaxWidth()
-        )//textField password
+        )
+
         Spacer(modifier = Modifier.height(8.dp))
+
         OutlinedTextField(
             value = passwordConfirmation,
             onValueChange = { passwordConfirmation = it },
-            label = { Text("Confirmar contraseña") },
+            label = { Text(stringResource(R.string.pt_confirm_password)) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             enabled = !isLoading,
             modifier = Modifier.fillMaxWidth()
-        )//textField password confirmation
+        )
+
         Spacer(modifier = Modifier.height(40.dp))
+
         Button(
             onClick = {
                 onRegisterClick(name.trim(), email.trim(), password, passwordConfirmation)
             },
-            enabled = !isLoading && name.isNotBlank()
-                    && email.isNotBlank() && password.isNotBlank()
-                    && passwordConfirmation.isNotBlank() && password == passwordConfirmation,
+            enabled = !isLoading &&
+                    name.isNotBlank() &&
+                    email.isNotBlank() &&
+                    password.isNotBlank() &&
+                    passwordConfirmation.isNotBlank() &&
+                    password == passwordConfirmation,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
@@ -132,13 +159,17 @@ fun RegisterScreen(
             if (isLoading) {
                 CircularProgressIndicator()
             } else {
-                Text("Registrarse")
+                Text(stringResource(R.string.pt_register))
             }
         }
-            Spacer(modifier = Modifier.height(12.dp))
+
+        Spacer(modifier = Modifier.height(12.dp))
+
         TextButton(
             onClick = onNavegationBack,
             enabled = !isLoading
-        ) {Text(text = "¿Tienes cuenta?, Inicia sesion")}
-    } // Principal column
-} //Fun
+        ) {
+            Text(stringResource(R.string.pt_register_login_prompt))
+        }
+    }
+}
