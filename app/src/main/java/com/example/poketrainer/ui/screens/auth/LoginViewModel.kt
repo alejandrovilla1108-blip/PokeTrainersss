@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+// Todo lo que necesita la pantalla de Login
 data class LoginUiState(
     val email: String = "",
     val password: String = "",
@@ -38,7 +39,7 @@ class LoginViewModel(private val repository: AuthRepository) : ViewModel() {
 
     fun login() {
         val s = _uiState.value
-        if (s.isLoading) return // evita doble toque
+        if (s.isLoading) return
 
         val email = s.email.trim()
         val errors = buildMap {

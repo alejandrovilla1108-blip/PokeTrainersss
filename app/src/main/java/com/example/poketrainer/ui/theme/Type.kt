@@ -6,6 +6,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+// Tamaños y estilos de letra de la app
 val Typography = Typography(
     headlineMedium = TextStyle(
         fontFamily = FontFamily.Default,

@@ -187,7 +187,6 @@ fun MyTeamContent(
                         val types = remember(state.data) { state.data.flatMap { it.tipos }.distinct() }
                         val visible = typeFilter?.let { f -> state.data.filter { f in it.tipos } } ?: state.data
                         Column(modifier = Modifier.fillMaxSize()) {
-                            // Filtro local por tipo (opcional)
                             Row(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 modifier = Modifier
@@ -231,7 +230,6 @@ fun MyTeamContent(
     }
 }
 
-/** Deslizar a la izquierda pide confirmación; si se cancela, la tarjeta regresa a su lugar. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ReleasableItem(

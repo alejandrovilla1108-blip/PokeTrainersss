@@ -32,7 +32,6 @@ import com.example.poketrainer.ui.initials
 import com.example.poketrainer.ui.theme.PillShape
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
-/** Avatar circular con las iniciales del entrenador. */
 @Composable
 fun TrainerAvatar(
     name: String,
@@ -55,7 +54,6 @@ fun TrainerAvatar(
     }
 }
 
-/** OutlinedCard: avatar, nombre, "Región · N Pokémon", hasta 4 mini-sprites y etiqueta "Tú". */
 @Composable
 fun TrainerCard(
     trainer: TrainerDto,
@@ -72,6 +70,7 @@ fun TrainerCard(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                // Avatar con iniciales
                 TrainerAvatar(name = trainer.name, size = 44.dp)
                 Spacer(modifier = Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -128,6 +127,7 @@ fun TrainerCard(
     }
 }
 
+// Vista previa para Android Studio
 @Preview(showBackground = true)
 @Composable
 private fun PreviewTrainerCard() {

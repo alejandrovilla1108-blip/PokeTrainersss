@@ -87,7 +87,6 @@ fun PokemonDetailScreen(
     LaunchedEffect(Unit) {
         viewModel.messages.collect { snackbarHostState.showSnackbar(it) }
     }
-    // Tras liberar se regresa; la lista se actualiza sola con PokemonChange.Released.
     LaunchedEffect(released) {
         if (released) onBack()
     }
@@ -162,7 +161,6 @@ fun PokemonDetailContent(
                         .padding(bottom = innerPadding.calculateBottomPadding())
                         .verticalScroll(rememberScrollState()),
                 ) {
-                    // Encabezado con degradado del primer tipo (20 % → 10 %) y TopAppBar transparente
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -229,7 +227,6 @@ fun PokemonDetailContent(
                             .navigationBarsPadding()
                             .padding(20.dp),
                     ) {
-                        // Tarjeta de nivel
                         Card(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                             modifier = Modifier.fillMaxWidth(),
@@ -255,7 +252,6 @@ fun PokemonDetailContent(
                             }
                         }
 
-                        // Datos: entrenador, región y fecha de captura
                         OutlinedCard(modifier = Modifier.fillMaxWidth()) {
                             val trainerName = p.trainer?.name ?: stringResource(R.string.pt_trainer_id_value, p.user_id)
                             ListItem(
@@ -293,7 +289,6 @@ fun PokemonDetailContent(
     }
 }
 
-/** TopAppBar simple con flecha atrás mientras se carga o hay error. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DetailTopBarBox(onBack: () -> Unit, content: @Composable () -> Unit) {

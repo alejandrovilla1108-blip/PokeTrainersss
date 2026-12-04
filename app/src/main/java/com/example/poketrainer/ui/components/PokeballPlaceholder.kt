@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 
-/** Pokébola gris con contorno discontinuo: placeholder cuando sprite_url es null. */
+// Dibuja una Pokébola gris cuando no hay imagen
 @Composable
 fun PokeballPlaceholder(
     modifier: Modifier = Modifier,

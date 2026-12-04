@@ -82,7 +82,6 @@ fun LoginContent(
             .imePadding()
             .verticalScroll(rememberScrollState()),
     ) {
-        // Encabezado en primary con esquinas inferiores de 32 dp
         Surface(
             color = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -104,7 +103,6 @@ fun LoginContent(
             }
         }
 
-        // La tarjeta se superpone 28 dp sobre el encabezado
         ElevatedCard(
             modifier = Modifier
                 .padding(horizontal = 20.dp)

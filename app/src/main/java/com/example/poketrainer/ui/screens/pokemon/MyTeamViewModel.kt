@@ -27,14 +27,11 @@ class MyTeamViewModel(private val repository: PokemonRepository) : ViewModel() {
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
 
-    // Eventos de una sola vez (Snackbar)
     private val _messages = MutableSharedFlow<String>()
     val messages: SharedFlow<String> = _messages.asSharedFlow()
 
     init {
         load()
-        // Este ViewModel sigue vivo mientras MyPokemon esté en el back stack:
-        // en lugar de "devolver resultados" se escuchan los cambios del repositorio.
         viewModelScope.launch {
             repository.changes.collect { change ->
                 when (change) {
@@ -63,7 +60,6 @@ class MyTeamViewModel(private val repository: PokemonRepository) : ViewModel() {
     fun release(pokemon: PokemonDto) {
         viewModelScope.launch {
             when (val result = repository.delete(pokemon.id)) {
-                // La tarjeta desaparece al recibir PokemonChange.Released (sin recargar la lista)
                 is ApiResult.Success -> _messages.emit(pokemon.nombre + " fue liberado")
                 is ApiResult.Error -> _messages.emit(result.message)
             }

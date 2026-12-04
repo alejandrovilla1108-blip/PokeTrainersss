@@ -1,11 +1,5 @@
 package com.example.poketrainer.data.remote.dto
 
-/*
- * Los nombres snake_case de la API se mapean sin anotaciones:
- * Gson usa FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES (ver NetworkModule),
- * así que cada propiedad se llama igual que el campo JSON.
- */
-
 data class TrainerDto(
     val id: Int,
     val name: String,
@@ -20,10 +14,12 @@ data class PokemonDto(
     val id: Int,
     val user_id: Int,
     val nombre: String,
-    val tipo: String, // "grass,poison"
+    val tipo: String,
     val nivel: Int,
+    // Imagen del Pokémon (puede venir vacía)
     val sprite_url: String? = null,
-    val trainer: TrainerDto? = null, // solo en GET pokemons/{id}
+    // Dueño del Pokémon (solo viene en el detalle)
+    val trainer: TrainerDto? = null,
     val created_at: String? = null,
 ) {
     val tipos: List<String>
@@ -47,6 +43,7 @@ data class PageLinks(
     val next: String? = null,
 )
 
+// Información de la página
 data class PageMeta(
     val current_page: Int,
     val last_page: Int,
@@ -54,16 +51,19 @@ data class PageMeta(
     val total: Int,
 )
 
+// Una lista dividida en páginas
 data class PageResponse<T>(
     val data: List<T>,
     val links: PageLinks? = null,
     val meta: PageMeta,
 )
 
+// Respuesta que solo trae un mensaje
 data class MessageResponse(
     val message: String,
 )
 
+// Error que manda el servidor con los errores de cada campo
 data class ApiErrorResponse(
     val message: String,
     val errors: Map<String, List<String>>? = null,

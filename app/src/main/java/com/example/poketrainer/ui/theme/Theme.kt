@@ -10,6 +10,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
+// Paleta completa del modo claro
 private val LightColorScheme = lightColorScheme(
     primary = PrimaryLight,
     onPrimary = OnPrimaryLight,
@@ -42,6 +43,7 @@ private val LightColorScheme = lightColorScheme(
     outlineVariant = OutlineVariantLight,
 )
 
+// Paleta completa del modo oscuro
 private val DarkColorScheme = darkColorScheme(
     primary = PrimaryDark,
     onPrimary = OnPrimaryDark,
@@ -74,13 +76,14 @@ private val DarkColorScheme = darkColorScheme(
     outlineVariant = OutlineVariantDark,
 )
 
+// Aplica colores, letras y formas a toda la app
 @Composable
 fun PokeTrainerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // false para conservar la identidad roja de la marca
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
+    // Elige modo claro u oscuro según el teléfono
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
@@ -90,6 +93,7 @@ fun PokeTrainerTheme(
         else -> LightColorScheme
     }
 
+    // Entrega el tema a todas las pantallas
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,

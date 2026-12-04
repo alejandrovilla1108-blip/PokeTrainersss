@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+// Maneja el detalle de un entrenador
 class TrainerDetailViewModel(
     private val id: Int,
     private val repository: TrainerRepository,
@@ -25,7 +26,6 @@ class TrainerDetailViewModel(
     private val _uiState = MutableStateFlow<UiState<TrainerDto>>(UiState.Loading)
     val uiState: StateFlow<UiState<TrainerDto>> = _uiState.asStateFlow()
 
-    /** true si el detalle es del propio entrenador (muestra "Editar perfil"). */
     val isMe: StateFlow<Boolean> = repository.myId
         .map { it == id }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
@@ -47,6 +47,7 @@ class TrainerDetailViewModel(
         }
     }
 
+    // Forma de crear este ViewModel con su id
     companion object {
         fun factory(id: Int) = viewModelFactory {
             initializer { TrainerDetailViewModel(id, appContainer.trainerRepository) }

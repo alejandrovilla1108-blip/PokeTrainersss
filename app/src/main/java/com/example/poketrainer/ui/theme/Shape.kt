@@ -5,7 +5,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
-/** 4 dp campos · 8 dp TypeChip · 12 dp tarjetas · 16 dp FAB · píldora en botones y LevelBadge. */
+// Qué tan redondeadas son las esquinas de cada cosa
 val PokeShapes = Shapes(
     extraSmall = RoundedCornerShape(4.dp),
     small = RoundedCornerShape(8.dp),
@@ -14,4 +14,5 @@ val PokeShapes = Shapes(
     extraLarge = RoundedCornerShape(28.dp),
 )
 
+// Forma de píldora para las etiquetas de nivel
 val PillShape = CircleShape

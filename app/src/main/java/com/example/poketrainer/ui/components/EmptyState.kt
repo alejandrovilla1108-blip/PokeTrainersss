@@ -22,7 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
-/** EmptyView: Pokébola sobre surfaceContainerHigh, texto bodyLarge y acción opcional. */
+// Mensaje cuando la lista está vacía
 @Composable
 fun EmptyState(
     title: String,
@@ -68,10 +68,4 @@ fun EmptyState(
     }
 }
 
-@Preview(name = "Equipo vacío", showBackground = true)
-@Composable
-private fun PreviewEmptyState() {
-    PokeTrainerTheme {
-        EmptyState(title = "Aún no has capturado ningún Pokémon", subtitle = "Captura tu primer Pokémon")
-    }
-}
+

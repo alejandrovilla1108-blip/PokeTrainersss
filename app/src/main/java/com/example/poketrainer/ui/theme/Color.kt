@@ -2,7 +2,7 @@ package com.example.poketrainer.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ---- Esquema claro (semilla #C62828, rojo Pokébola) ----
+// Colores del modo claro
 val PrimaryLight = Color(0xFFC62828)
 val OnPrimaryLight = Color(0xFFFFFFFF)
 val PrimaryContainerLight = Color(0xFFFFDAD5)
@@ -31,7 +31,7 @@ val SurfaceContainerHighestLight = Color(0xFFEBE0DE)
 val OutlineLight = Color(0xFF857371)
 val OutlineVariantLight = Color(0xFFD8C2BF)
 
-// ---- Esquema oscuro ----
+// Colores del modo oscuro
 val PrimaryDark = Color(0xFFFFB4A9)
 val OnPrimaryDark = Color(0xFF690002)
 val PrimaryContainerDark = Color(0xFF930005)
@@ -60,7 +60,7 @@ val SurfaceContainerHighestDark = Color(0xFF3D3231)
 val OutlineDark = Color(0xFFA08C8A)
 val OutlineVariantDark = Color(0xFF534341)
 
-// ---- Colores por tipo Pokémon (TypeChip) ----
+// Color de cada tipo de Pokémon
 val TypeFire = Color(0xFFF08030)
 val TypeWater = Color(0xFF6890F0)
 val TypeGrass = Color(0xFF78C850)
@@ -79,8 +79,10 @@ val TypeDragon = Color(0xFF7038F8)
 val TypeDark = Color(0xFF705848)
 val TypeSteel = Color(0xFFB8B8D0)
 val TypeFairy = Color(0xFFEE99AC)
+// Gris para tipos inventados
 val TypeUnknown = Color(0xFF9E9E9E)
 
+// Regresa el color de un tipo. Ej: "fire" → naranja
 fun pokemonTypeColor(tipo: String): Color = when (tipo.trim().lowercase()) {
     "normal" -> TypeNormal
     "fire" -> TypeFire
@@ -103,6 +105,6 @@ fun pokemonTypeColor(tipo: String): Color = when (tipo.trim().lowercase()) {
     else -> TypeUnknown
 }
 
-/** Tipos de fondo claro que necesitan texto oscuro para ser legibles. */
+// Dice si el color del tipo es claro para poner letras oscuras encima
 fun isLightType(tipo: String): Boolean =
     tipo.trim().lowercase() in setOf("electric", "ice", "ground", "steel", "normal", "fairy")

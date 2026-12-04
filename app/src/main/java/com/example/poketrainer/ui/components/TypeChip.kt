@@ -16,7 +16,6 @@ import com.example.poketrainer.ui.theme.PokeTrainerTheme
 import com.example.poketrainer.ui.theme.isLightType
 import com.example.poketrainer.ui.theme.pokemonTypeColor
 
-/** Valor que envía la API → etiqueta en español. */
 internal val pokemonTypeLabels = mapOf(
     "normal" to R.string.pt_type_normal,
     "fire" to R.string.pt_type_fire,
@@ -45,7 +44,6 @@ fun typeLabel(tipo: String): String {
     return if (res != null) stringResource(res) else tipo.trim()
 }
 
-/** Etiqueta no clicable con el color del tipo (gris #9E9E9E si no se reconoce). */
 @Composable
 fun TypeChip(
     tipo: String,
@@ -66,8 +64,3 @@ fun TypeChip(
     }
 }
 
-@Preview(name = "TypeChip", showBackground = true)
-@Composable
-private fun PreviewTypeChip() {
-    PokeTrainerTheme { TypeChip(tipo = "electric") }
-}

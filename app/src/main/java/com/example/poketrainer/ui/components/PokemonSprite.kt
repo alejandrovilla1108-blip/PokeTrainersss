@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
-/** Imagen remota (Coil). Si no hay URL o falla la descarga se dibuja la Pokébola gris. */
+// Imagen redonda del Pokémon
 @Composable
 fun PokemonSprite(
     spriteUrl: String?,

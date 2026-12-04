@@ -78,7 +78,6 @@ fun ProfileScreen(
 
     LaunchedEffect(Unit) {
         viewModel.messages.collect { message ->
-            // El aviso de cuenta eliminada debe verse aunque la pantalla se cierre.
             if (viewModel.uiState.value.accountDeleted) {
                 Toast.makeText(context, message, Toast.LENGTH_LONG).show()
             } else {
@@ -246,7 +245,6 @@ fun ProfileContent(
                     }
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    // Zona de peligro
                     OutlinedCard(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
                         modifier = Modifier.fillMaxWidth(),

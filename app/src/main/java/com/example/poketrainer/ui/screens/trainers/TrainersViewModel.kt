@@ -24,7 +24,6 @@ class TrainersViewModel(private val repository: TrainerRepository) : ViewModel()
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
 
-    /** Lista filtrada localmente por nombre o región: combine(trainersFlow, queryFlow). */
     val uiState: StateFlow<UiState<List<TrainerDto>>> = combine(trainers, _query) { state, q ->
         if (state is UiState.Success && q.isNotBlank()) {
             UiState.Success(
@@ -40,7 +39,6 @@ class TrainersViewModel(private val repository: TrainerRepository) : ViewModel()
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
 
-    /** Id del entrenador de la sesión, para la etiqueta "Tú". */
     val myId: StateFlow<Int?> = repository.myId
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 

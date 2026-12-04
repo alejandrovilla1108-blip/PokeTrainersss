@@ -31,7 +31,6 @@ class PokemonDetailViewModel(
     private val _uiState = MutableStateFlow<UiState<PokemonDto>>(UiState.Loading)
     val uiState: StateFlow<UiState<PokemonDto>> = _uiState.asStateFlow()
 
-    /** Editar y Liberar solo si el Pokémon es del entrenador de la sesión. */
     val isOwner: StateFlow<Boolean> = combine(_uiState, tokenManager.trainerId) { state, myId ->
         state is UiState.Success && state.data.user_id == myId
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)

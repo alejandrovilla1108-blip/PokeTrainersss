@@ -22,7 +22,7 @@ import com.example.poketrainer.R
 
 val REGIONS = listOf("Kanto", "Johto", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Galar", "Paldea")
 
-/** ExposedDropdownMenuBox de solo lectura con las 9 regiones (Registro y Perfil). */
+// Menú desplegable para elegir la región
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegionDropdown(
@@ -53,6 +53,7 @@ fun RegionDropdown(
                 .fillMaxWidth(),
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            // Una opción por cada región
             REGIONS.forEach { region ->
                 DropdownMenuItem(
                     text = { Text(region) },

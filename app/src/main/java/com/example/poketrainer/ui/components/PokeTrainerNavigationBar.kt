@@ -10,7 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.poketrainer.ui.navigation.TopLevelDestination
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
-/** NavigationBar con las 3 pestañas. La dibuja PokeTrainerNavigation, no cada pantalla. */
+// Barra de abajo con las tres pestañas
 @Composable
 fun PokeTrainerNavigationBar(
     selected: TopLevelDestination,
@@ -26,10 +26,4 @@ fun PokeTrainerNavigationBar(
             )
         }
     }
-}
-
-@Preview
-@Composable
-private fun PreviewNavigationBar() {
-    PokeTrainerTheme { PokeTrainerNavigationBar(selected = TopLevelDestination.TEAM, onSelect = {}) }
 }

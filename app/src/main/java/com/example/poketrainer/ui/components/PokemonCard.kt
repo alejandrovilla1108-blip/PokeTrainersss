@@ -27,7 +27,6 @@ import com.example.poketrainer.ui.theme.PokeTrainerTheme
 import com.example.poketrainer.ui.theme.TypeUnknown
 import com.example.poketrainer.ui.theme.pokemonTypeColor
 
-/** ElevatedCard con sprite sobre el color del primer tipo al 20 %, tipos, nivel y progreso. */
 @Composable
 fun PokemonCard(
     pokemon: PokemonDto,
@@ -87,10 +86,4 @@ fun PokemonCard(
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun PreviewPokemonCard() {
-    PokeTrainerTheme {
-        PokemonCard(PokemonDto(1, 1, "Bulbasaur", "grass,poison", 5), onClick = {})
-    }
-}
+

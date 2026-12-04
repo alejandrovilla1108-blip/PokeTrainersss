@@ -18,7 +18,6 @@ import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
-//Es el api
 interface PokeApiService {
     @POST("register")
     suspend fun register(@Body body: RegisterRequest): AuthResponse
@@ -49,10 +48,8 @@ interface PokeApiService {
 
     @GET("pokemons/{id}")
     suspend fun getPokemon(@Path("id") id: Int): DataResponse<PokemonDto>
-
     @PATCH("pokemons/{id}")
     suspend fun updatePokemon(@Path("id") id: Int, @Body body: UpdatePokemonRequest): DataResponse<PokemonDto>
-
     @DELETE("pokemons/{id}")
     suspend fun deletePokemon(@Path("id") id: Int): MessageResponse
 }

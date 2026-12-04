@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.Flow
 
 class TrainerRepository(private val api: PokeApiService, private val tokenManager: TokenManager) {
 
-    /** Id del entrenador de la sesión (null si no hay sesión). */
     val myId: Flow<Int?> = tokenManager.trainerId
 
     suspend fun list(page: Int = 1): ApiResult<PageResponse<TrainerDto>> =
@@ -24,7 +23,6 @@ class TrainerRepository(private val api: PokeApiService, private val tokenManage
     suspend fun update(id: Int, body: UpdateTrainerRequest): ApiResult<TrainerDto> =
         safeApiCall { api.updateTrainer(id, body).data }
 
-    /** Tras eliminar la cuenta (200) se borra el token local. */
     suspend fun delete(id: Int): ApiResult<MessageResponse> {
         val result = safeApiCall { api.deleteTrainer(id) }
         if (result is ApiResult.Success) tokenManager.clear()

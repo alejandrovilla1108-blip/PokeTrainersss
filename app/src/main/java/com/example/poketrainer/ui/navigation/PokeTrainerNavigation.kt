@@ -28,17 +28,14 @@ import com.example.poketrainer.ui.screens.splash.SplashScreen
 import com.example.poketrainer.ui.screens.trainers.TrainerDetailScreen
 import com.example.poketrainer.ui.screens.trainers.TrainersScreen
 
-/**
- * Crea el back stack, decide si se ve la NavigationBar, reacciona a la pérdida de sesión (401)
- * y declara qué pantalla corresponde a cada clave. Es el único archivo que toca el back stack.
- */
+// Conecta todas las pantallas de la app
 @Composable
 fun PokeTrainerNavigation(container: AppContainer) {
-    val backStack = rememberNavBackStack(Splash) // sobrevive a rotación y muerte del proceso
+    val backStack = rememberNavBackStack(Splash)
     val navigator = remember(backStack) { Navigator(backStack) }
     val activity = LocalActivity.current
 
-    // 401 global: si el token desaparece estando dentro de la app, volver a Login.
+    // Revisa si hay sesión activa
     val isLoggedIn by container.authRepository.isLoggedIn.collectAsStateWithLifecycle(initialValue = true)
     LaunchedEffect(isLoggedIn) {
         if (!isLoggedIn && navigator.current !in listOf(Splash, Login, Register)) {
@@ -46,16 +43,17 @@ fun PokeTrainerNavigation(container: AppContainer) {
         }
     }
 
+    // Saber si la pantalla actual es una pestaña
     val currentTab = TopLevelDestination.entries.find { it.key == navigator.current }
-
     Scaffold(
         bottomBar = {
             if (currentTab != null) {
                 PokeTrainerNavigationBar(selected = currentTab, onSelect = navigator::switchTab)
             }
         },
-        contentWindowInsets = WindowInsets(0), // cada pantalla aplica sus propios insets
+        contentWindowInsets = WindowInsets(0),
     ) { padding ->
+        // Muestra la pantalla que está hasta arriba del historial
         NavDisplay(
             backStack = backStack,
             onBack = { if (!navigator.goBack()) activity?.finish() },
@@ -63,8 +61,8 @@ fun PokeTrainerNavigation(container: AppContainer) {
                 .padding(padding)
                 .consumeWindowInsets(padding),
             entryDecorators = listOf(
-                rememberSaveableStateHolderNavEntryDecorator(), // rememberSaveable por pantalla
-                rememberViewModelStoreNavEntryDecorator(), // ViewModel ligado a cada NavEntry
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
             ),
             entryProvider = entryProvider {
                 entry<Splash> {

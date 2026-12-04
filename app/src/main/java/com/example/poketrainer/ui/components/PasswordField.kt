@@ -24,7 +24,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.poketrainer.R
 
-/** OutlinedTextField con candado, botón para mostrar/ocultar y error en supportingText. */
 @Composable
 fun PasswordField(
     value: String,
@@ -47,6 +46,7 @@ fun PasswordField(
         isError = error != null,
         supportingText = error?.let { { Text(it) } },
         leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
+        // Botón de ojo (o palomita verde si coinciden)
         trailingIcon = {
             if (trailingExtra != null && value.isNotEmpty()) {
                 trailingExtra()

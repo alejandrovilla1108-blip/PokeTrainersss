@@ -24,10 +24,6 @@ import androidx.compose.ui.unit.dp
 import com.example.poketrainer.R
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
-/**
- * Pantalla de error: icono grande en color error, mensaje y botón "Reintentar"
- * (o "Volver" cuando el recurso no existe, 404).
- */
 @Composable
 fun ErrorView(
     message: String,
@@ -64,8 +60,4 @@ fun ErrorView(
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun PreviewErrorView() {
-    PokeTrainerTheme { ErrorView(message = "Sin conexión con el servidor", onRetry = {}) }
-}
+

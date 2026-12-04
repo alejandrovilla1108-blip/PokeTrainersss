@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.example.poketrainer.R
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
-/** Aviso de error en línea (errorContainer) con acción opcional. */
+// Franja roja con un error dentro de un formulario
 @Composable
 fun ErrorBanner(
     message: String,
@@ -45,6 +45,7 @@ fun ErrorBanner(
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f),
             )
+            // Botón opcional para reintentar
             if (onRetry != null) {
                 TextButton(onClick = onRetry) {
                     Text(
@@ -57,8 +58,4 @@ fun ErrorBanner(
     }
 }
 
-@Preview(name = "Error con reintento", showBackground = true)
-@Composable
-private fun PreviewErrorBanner() {
-    PokeTrainerTheme { ErrorBanner(message = "Sin conexión", onRetry = {}) }
-}
+

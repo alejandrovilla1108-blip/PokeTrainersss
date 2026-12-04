@@ -11,11 +11,12 @@ import org.junit.Test
 import retrofit2.HttpException
 import retrofit2.Response
 
+// Pruebas de la función que maneja los errores del servidor
 class ApiResultTest {
 
+    // Prueba: sin internet debe regresar un error sin código
     @Test
     fun sinConexion_devuelveErrorSinCodigoHttp() = runBlocking {
-        // Simula una petición que falla antes de recibir respuesta HTTP.
         val resultado = safeApiCall<Unit> {
             throw IOException("Sin conexión de prueba")
         }
@@ -27,9 +28,9 @@ class ApiResultTest {
         assertTrue(error.message.contains("Sin conexión", ignoreCase = true))
     }
 
+    // Prueba: un correo repetido debe regresar 422 con el error en el campo email
     @Test
     fun correoDuplicado_devuelve422YErrorEnEmail() = runBlocking {
-        // Simula el JSON que devuelve la API al registrar un correo repetido.
         val json = """
             {
                 "message": "Error de validación",

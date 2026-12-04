@@ -25,10 +25,6 @@ import androidx.compose.ui.unit.dp
 import com.example.poketrainer.R
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
-/**
- * AlertDialog con icono, título, Cancelar y acción en color error.
- * Si [requiredText] no es null, la acción solo se habilita al escribir ese texto (p. ej. "ELIMINAR").
- */
 @Composable
 fun ConfirmDialog(
     title: String,
@@ -42,6 +38,7 @@ fun ConfirmDialog(
     var typed by rememberSaveable { mutableStateOf("") }
     val enabled = requiredText == null || typed.trim() == requiredText
 
+    // La ventana emergente
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
@@ -70,18 +67,4 @@ fun ConfirmDialog(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.pt_cancel)) }
         },
     )
-}
-
-@Preview
-@Composable
-private fun PreviewConfirmDialog() {
-    PokeTrainerTheme {
-        ConfirmDialog(
-            title = "¿Liberar a Pikachu?",
-            text = "Esta acción no se puede deshacer.",
-            confirmLabel = "Liberar",
-            onConfirm = {},
-            onDismiss = {},
-        )
-    }
 }

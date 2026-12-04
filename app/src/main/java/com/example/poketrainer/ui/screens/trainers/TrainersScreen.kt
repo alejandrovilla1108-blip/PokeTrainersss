@@ -95,7 +95,6 @@ fun TrainersContent(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier.fillMaxSize(),
                     ) {
-                        // Búsqueda local por nombre o región (opcional)
                         item {
                             OutlinedTextField(
                                 value = query,

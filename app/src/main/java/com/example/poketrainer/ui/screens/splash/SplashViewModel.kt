@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 
-/** Sin peticiones de red: solo revisa si existe token en DataStore. null = aún cargando. */
+// Revisa si ya hay una sesión guardada
 class SplashViewModel(authRepository: AuthRepository) : ViewModel() {
 
     val isLoggedIn: StateFlow<Boolean?> = authRepository.isLoggedIn

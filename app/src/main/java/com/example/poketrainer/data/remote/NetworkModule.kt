@@ -11,11 +11,10 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
+// Construye el cliente que se conecta al servidor
 object NetworkModule {
-    // ▼ ÚNICO lugar del código Kotlin que lee la URL. Se cambia en build.gradle.kts.
     private val BASE_URL: String = BuildConfig.BASE_URL
 
-    /** Gson que traduce snake_case <-> propiedades sin usar anotaciones. */
     val gson: Gson = GsonBuilder()
         .setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES)
         .create()
@@ -26,6 +25,7 @@ object NetworkModule {
             level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY
             else HttpLoggingInterceptor.Level.NONE
         }
+        // Cliente HTTP con el token y tiempos de espera
         val client = OkHttpClient.Builder()
             .addInterceptor(AuthInterceptor(tokenManager))
             .addInterceptor(logging)
@@ -33,6 +33,7 @@ object NetworkModule {
             .readTimeout(30, TimeUnit.SECONDS)
             .build()
 
+        // Une la dirección, el cliente y el convertidor de JSON
         return Retrofit.Builder()
             .baseUrl(BASE_URL)
             .client(client)

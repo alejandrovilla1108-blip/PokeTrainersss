@@ -12,7 +12,6 @@ import androidx.compose.ui.unit.dp
 import com.example.poketrainer.ui.theme.PillShape
 import com.example.poketrainer.ui.theme.PokeTrainerTheme
 
-/** Píldora en tertiaryContainer con el texto "Nv. 5". */
 @Composable
 fun LevelBadge(
     text: String,
@@ -33,8 +32,3 @@ fun LevelBadge(
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-private fun PreviewLevelBadge() {
-    PokeTrainerTheme { LevelBadge(text = "Nv. 5") }
-}

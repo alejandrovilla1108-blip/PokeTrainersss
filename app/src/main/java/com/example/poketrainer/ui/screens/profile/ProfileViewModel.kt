@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+// Todo lo que necesita la pantalla de perfil
 data class ProfileUiState(
     val trainer: TrainerDto? = null,
     val name: String = "",
@@ -89,7 +90,6 @@ class ProfileViewModel(
 
         _uiState.update { it.copy(isSaving = true, fieldErrors = emptyMap()) }
         viewModelScope.launch {
-            // PATCH solo con los campos cambiados (Gson omite los null)
             val body = UpdateTrainerRequest(
                 name = s.name.trim().takeIf { s.nameChanged },
                 email = s.email.trim().takeIf { s.emailChanged },
@@ -119,7 +119,7 @@ class ProfileViewModel(
 
     fun logout() {
         viewModelScope.launch {
-            authRepository.logout() // aunque falle la red, se borra el token local
+            authRepository.logout()
             _uiState.update { it.copy(sessionClosed = true) }
         }
     }

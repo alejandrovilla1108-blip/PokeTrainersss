@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class PokemonFormUiState(
+    // Verdadero si estamos editando
     val isEdit: Boolean = false,
     val nombre: String = "",
     val tipo: String = "",
@@ -26,7 +27,6 @@ data class PokemonFormUiState(
     val errorMessage: String? = null,
     val fieldErrors: Map<String, String> = emptyMap(),
     val savedPokemonId: Int? = null,
-    /** Al capturar: nombre devuelto y si PokéAPI reemplazó el tipo enviado. */
     val capturedName: String? = null,
     val typeUpdated: Boolean = false,
     val original: PokemonDto? = null,
@@ -38,7 +38,7 @@ data class PokemonFormUiState(
     val hasChanges: Boolean get() = changes > 0
 }
 
-/** El mismo ViewModel sirve para Capturar (pokemonId = null) y Editar. */
+// Un solo ViewModel para Capturar (id null) y Editar (con id)
 class PokemonFormViewModel(
     private val pokemonId: Int?,
     private val repository: PokemonRepository,
@@ -84,10 +84,10 @@ class PokemonFormViewModel(
         it.copy(nivel = value.coerceIn(1, 100), fieldErrors = it.fieldErrors - "nivel")
     }
 
+    // guarda si captura uno nuevo o edita el existente
     fun save() {
         val s = _uiState.value
         if (s.isLoading) return
-
         val errors = buildMap {
             when {
                 s.nombre.isBlank() -> put("nombre", "El nombre es obligatorio")
@@ -105,10 +105,10 @@ class PokemonFormViewModel(
         viewModelScope.launch {
             val nombre = s.nombre.trim()
             val tipo = s.tipo.trim().lowercase()
+            // Si no hay id captura, si hay id edita solo lo que cambió
             val result = if (pokemonId == null) {
                 repository.create(StorePokemonRequest(nombre = nombre, tipo = tipo, nivel = s.nivel))
             } else {
-                // Solo se envían los campos modificados; Gson omite los null.
                 repository.update(
                     pokemonId,
                     UpdatePokemonRequest(

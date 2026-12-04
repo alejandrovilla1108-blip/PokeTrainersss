@@ -89,14 +89,12 @@ fun PokemonFormScreen(
     LaunchedEffect(state.savedPokemonId) {
         val id = state.savedPokemonId ?: return@LaunchedEffect
         if (capturedText != null) {
-            // El aviso se muestra aunque Capturar salga del back stack (replaceTop → Detalle).
             val text = if (state.typeUpdated) "$capturedText\n$typeUpdatedText" else capturedText
             Toast.makeText(context, text, Toast.LENGTH_LONG).show()
         }
         onSaved(id)
     }
 
-    // Con cambios sin guardar, atrás (botón, gesto o X) pregunta antes de salir.
     BackHandler(enabled = state.hasChanges) { showDiscardDialog = true }
 
     fun requestClose() {
@@ -193,7 +191,6 @@ fun PokemonFormContent(
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp)
         ) {
-            // Vista previa que se actualiza mientras se escribe
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                 modifier = Modifier.fillMaxWidth()
